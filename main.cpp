@@ -5,7 +5,7 @@ DigitalOut Buzzer{LED1};
 AnalogIn APPS0{PA_4};
 AnalogIn APPS1{PA_3};
 AnalogIn BreakSensor{PA_1};
-DigitalIn DriverButton{PA_0};
+DigitalIn DriverSwitch{PA_0};
 
 const float breakSensorLow = 0.25;
 const float breakSensorHigh = 2.7;
@@ -82,7 +82,7 @@ bool checkReadyToDrive() {
         return false;
     }
 
-    driverButtonPressed = DriverButton.read();
+    driverButtonPressed = DriverSwitch.read();
     if (!driverButtonPressed) return false;
 
     Buzzer.write(1);
@@ -93,7 +93,7 @@ bool checkReadyToDrive() {
 }
 
 bool checkBreakPressed() {
-    driverButtonPressed = DriverButton.read();
+    driverButtonPressed = DriverSwitch.read();
     if (driverButtonPressed) return false;
 
     breakSensorVoltage = BreakSensor.read()*3.3;
